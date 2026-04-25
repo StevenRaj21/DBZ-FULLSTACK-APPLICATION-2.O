@@ -3,7 +3,7 @@
   position: fixed;
   top: 0;
   width: 100%;
-  padding: 15px 40px;
+  padding: 23px 36px;
   z-index: 1000;
 }
 
@@ -14,29 +14,76 @@
 }
 
 .navbar-logo {
-  height: 40px;
+  height: 43px;
   cursor: pointer;
+}
+
+.navbar-logo-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .navbar-links {
   display: flex;
-  gap: 25px;
+  align-items: center;
+  gap: 20px;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.navbar-links a {
+.navbar-links li {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-links a,
+.navbar-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
   text-decoration: none;
-  color: #2f3542;
+  color: #1a1b1f;
+  font: inherit;
+  font-size: 1.25rem;
   font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.support-btn {
+.navbar-links button:hover,
+.nav-external-link:hover,
+.navbar-links button:focus-visible,
+.nav-external-link:focus-visible {
+  background: #dcdde1;
+  color: #000;
+}
+
+.navbar-links .active,
+.navbar-links button:active,
+.nav-external-link:active,
+.nav-external-link:focus {
+  background: #252a33;
+  color: #ffffff;
+}
+
+.navbar-links .support-btn {
   background: #fbc531;
-  padding: 8px 16px;
-  border-radius: 6px;
+  color: #1f232b;
+}
+
+.navbar-links .support-btn:hover {
+  background: #fbc531;
   color: white;
 }
 
-.support-btn:hover {
-  background: #e9b119;
+.navbar-links .support-btn:active,
+.navbar-links .support-btn:focus {
+  background: #fbc531;
+  color: #ffffff;
 }

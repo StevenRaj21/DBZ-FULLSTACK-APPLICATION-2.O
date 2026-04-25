@@ -1,0 +1,8 @@
+.planet-detail-image {
+  object-fit: cover;
+  padding: 0;
+}
+
+.planet-detail-image:hover {
+  transform: scale(1.05);
+}

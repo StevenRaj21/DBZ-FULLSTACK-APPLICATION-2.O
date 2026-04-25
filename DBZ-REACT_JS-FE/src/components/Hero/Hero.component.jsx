@@ -1,5 +1,5 @@
-﻿import "./Hero.component.css";
-import heroImage from "../../assets/images/hero-dragonball.png";
+import "./Hero.component.css";
+import heroImage from "../../assets/images/hero/dragonball-hero.png";
 
 const Hero = () => {
   return (

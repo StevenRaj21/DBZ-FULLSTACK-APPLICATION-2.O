@@ -1,0 +1,148 @@
+.detail-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 110px 20px 110px;
+}
+
+.detail-hero {
+  display: flex;
+  justify-content: center;
+  width: 80vh;
+}
+
+.detail-hero-image {
+  display: block;
+  width: min(781px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+
+.detail-page-heading {
+  margin: 0 0 36px;
+  color: #fbc531;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 5px;
+  text-underline-offset: 8px;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(280px, 640px);
+  gap: 32px;
+  width: min(1050px, 100%);
+  align-items: center;
+  border-radius: 12px;
+  background: #303641;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+  padding: 32px;
+}
+
+
+.detail-image {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f7f7f7;
+  padding: 20px;
+}
+
+
+.detail-info h1 {
+  margin-bottom: 18px;
+  color: #fbc531;
+  font-size: 48px;
+  text-decoration: underline;
+  text-align: left;
+}
+
+
+.detail-description {
+  color: #dfe4ea;
+  line-height: 1.7;
+  margin-top: 10px;
+  text-align: left;
+}
+
+
+.detail-status-row {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.status-label {
+  color: #fbc531;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.status-value {
+  color: #fbc531;
+  font-weight: 700;
+}
+
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+
+.detail-grid p {
+  background: #2a2f3a;
+  padding: 12px;
+  border-radius: 6px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.detail-grid span {
+  color: #fbc531;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+
+.detail-grid p:nth-last-child(2) {
+  grid-column: 1 / 2;
+}
+
+.detail-grid p:last-child {
+  grid-column: 2 / 3;
+}
+
+
+.detail-back-button {
+  margin-top: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #fbc531;
+  color: #1f232b;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.detail-back-button:hover {
+  background: #fde400;
+  transform: translateY(-2px);
+}
+
+
+.detail-status {
+  min-height: 60vh;
+  padding-top: 120px;
+  color: #fbc531;
+  text-align: center;
+  font-size: 24px;
+}

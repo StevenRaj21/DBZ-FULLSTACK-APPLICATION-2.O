@@ -1,39 +1,33 @@
+// components/Characters/Characters.component.jsx
+
+import { useNavigate } from "react-router-dom";
+import Card from "../Card/Card.component";
+import Hero from "../Hero/Hero.component";
 import "./Characters.component.css";
 
 const Characters = ({ characters }) => {
-  console.log(characters);
-  
+  const navigate = useNavigate();
+
   return (
     <>
-      <h1 className="characters-heading">Characters</h1>
+      <Hero />
+      <h1 className="characters-heading">Explore Dragon Ball Characters</h1>
+
       <section className="characters">
-        {characters.map((character) => (
-          <article className="card" key={character.id}>
-            <div className="img-box">
-              <img src={character.image} alt={character.name} />
-            </div>
+        {characters.map((char) => (
+          <Card
+            key={char.id}
+            image={char.image}
+            title={char.name}
+            onClick={() => navigate(`/characters/${char.id}`)}
+          >
+            <p className="race">{char.race}</p>
 
-            <div className="info">
-              <h2>{character.name}</h2>
-              <p className="race">{character.race}</p>
-
-              <p>
-                <span>Gender:</span> {character.gender}
-              </p>
-
-              <p>
-                <span>Ki:</span> {character.ki}
-              </p>
-
-              <p>
-                <span>Max Ki:</span> {character.maxKi}
-              </p>
-
-              <p>
-                <span>Affiliation:</span> {character.affiliation}
-              </p>
-            </div>
-          </article>
+            <p><span>Gender:</span> {char.gender}</p>
+            <p><span>Ki:</span> {char.ki}</p>
+            <p><span>Max Ki:</span> {char.maxKi}</p>
+            <p><span>Affiliation:</span> {char.affiliation}</p>
+          </Card>
         ))}
       </section>
     </>

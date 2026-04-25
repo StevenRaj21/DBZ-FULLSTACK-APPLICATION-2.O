@@ -1,37 +1,32 @@
-import { useEffect, useState } from "react";
-import getAllCharacters from "../../../services/dragonBallApi";
-import "./card.component.css";
-import Hero from "../Hero/Hero.component";
-import Characters from "../Characters/Characters.component";
-import Footer from "../Footer/Footer.component";
+// components/Card/Card.jsx
 
-const Card = () => {
-  const [charactersDetails, setCharactersDetails] = useState(null);
-
-  useEffect(() => {
-    const loadCharacters = async () => {
-      try {
-        const itemResponce = await getAllCharacters();
-        console.log(itemResponce);
-        setCharactersDetails(itemResponce);
-      } catch (error) {
-        console.log(
-          `error occured in useEffect 'Card': ${JSON.stringify(error)}`,
-        );
-      }
-    };
-
-    loadCharacters();
-  }, []);
+const Card = ({ image, title, children, onClick }) => {
+  const handleKeyDown = (event) => {
+    if (onClick && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      onClick();
+    }
+  };
 
   return (
-    <main className="card-content">
-      <Hero />
-      <h1 className="card-title">The Dragon Ball API</h1>
-      {charactersDetails && <Characters characters={charactersDetails} />}
+    <article
+      className={onClick ? "card clickable-card" : "card"}
+      role={onClick ? "link" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={handleKeyDown}
+    >
+      <div
+        className={onClick ? "img-box clickable-img" : "img-box"}
+      >
+        <img src={image} alt={title} />
+      </div>
 
-      <Footer />
-    </main>
+      <div className="info">
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </article>
   );
 };
 

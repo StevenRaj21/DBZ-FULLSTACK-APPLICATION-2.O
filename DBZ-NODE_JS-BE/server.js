@@ -1,7 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 
-const { characterStore } = require("./characters");
+const { getAllCharacters } = require("./characters");
+const { getAllPlanets } = require("./planets");
 
 const {
   validateAddCharacter,
@@ -26,10 +27,14 @@ app.use(
 );
 
 const PORT = 3000;
-// console.log(characterStore)
+// console.log(getAllCharacters)
 
 app.get("/characters", (req, res) => {
-  res.status(200).json(characterStore);
+  res.status(200).json(getAllCharacters());
+});
+
+app.get("/planets", (req, res) => {
+  res.status(200).json(getAllPlanets());
 });
 
 

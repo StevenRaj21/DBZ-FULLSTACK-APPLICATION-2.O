@@ -1,0 +1,49 @@
+.home-container {
+  min-height: 100vh;
+  padding: 100px 40px 40px;
+  background:
+    radial-gradient(circle at top, rgba(255, 191, 0, 0.25), transparent 45%),
+    linear-gradient(180deg, #1d2129 0%, #272b33 100%);
+    
+}
+
+.home-hero {
+  display: flex;
+  justify-content: center;
+}
+
+.home-hero-frame {
+  display: flex;
+  height: 30vh;
+  width: 20vw;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+}
+
+.home-hero-image {
+  height: 30vh;
+  border-radius: 18px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
+}
+
+.home-title {
+  margin: 98px 20px 86px;
+  color: #fbc531;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 7px;
+}
+
+.home-cards-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 420px));
+  justify-content: center;
+  gap: 120px;
+  padding: 0 20px 64px;
+  margin-bottom: 50px;
+}

@@ -1,0 +1,10 @@
+.home-card-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.home-card-image--characters {
+  aspect-ratio: 1217 / 706;
+  height: auto;
+}

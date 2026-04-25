@@ -1,0 +1,51 @@
+.planets-heading {
+  color: #fbc531;
+}
+
+.planets-list {
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 60px;
+  width: 80%;
+  padding-bottom: 100px;
+}
+
+.planets-list .card {
+  margin: 0;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.planets-list .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.planets-list .img-box {
+  height: 230px;
+  background: #11151c;
+  overflow: hidden;
+}
+
+.planets-list .img-box img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  position: static;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.planets-list .card:hover img {
+  transform: scale(1.05);
+}
+
+.planets-list .info h2 {
+  color: #fbc531;
+  margin-bottom: 8px;
+}
+
+.planets-list .info p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+

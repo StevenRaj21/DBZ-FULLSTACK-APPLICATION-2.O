@@ -1,4 +1,4 @@
-const { FILE_PATH } = require("../constants/filePath");
+const { CHARACTERS_FILE_PATH  } = require("../constants/filePath");
 const { writeJsonFile } = require("../utilities/jsonHandler.util");
 const { getAllCharacters, addCharacter } = require("../services/character.service");
 
@@ -7,7 +7,7 @@ const createCharacter = (req, res) => {
 
   const updated = getAllCharacters();
 
-  writeJsonFile(FILE_PATH, {
+  writeJsonFile(CHARACTERS_FILE_PATH , {
     items: updated,
     meta: { totalItems: updated.length },
   });
