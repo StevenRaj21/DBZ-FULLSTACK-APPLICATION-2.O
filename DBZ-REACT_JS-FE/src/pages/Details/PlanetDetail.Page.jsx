@@ -8,8 +8,7 @@ import "./PlanetDetail.Page.css";
 const PlanetDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [planet, setPlanet] = useState(null);
-
+  const [planet, setPlanet] = useState(null); 
   useEffect(() => {
     const fetchPlanet = async () => {
       try {
@@ -23,13 +22,10 @@ const PlanetDetailPage = () => {
     fetchPlanet();
   }, [id]);
 
-  // Loading
-  if (!planet) {
-    return <p className="detail-status">Loading...</p>;
-  }
-
   return (
     <section className="detail-page">
+
+      {/* HERO */}
       <div className="detail-hero">
         <img
           src={detailsPageHero}
@@ -40,28 +36,35 @@ const PlanetDetailPage = () => {
 
       <h1 className="detail-page-heading">Planet Details</h1>
 
-      <article className="detail-card">
-        {/* IMAGE */}
-        <img
-          src={planet.image}
-          alt={planet.name}
-          className="detail-image planet-detail-image"
-        />
+     
+      {planet && (
+        <article className="detail-card">
 
-        {/* INFO */}
-        <div className="detail-info">
-          <h1>{planet.name}</h1>
+          {/* IMAGE */}
+          <img
+            src={planet.image}
+            alt={planet.name}
+            className="detail-image planet-detail-image"
+          />
 
-          <p className="detail-description">{planet.description}</p>
+          {/* INFO */}
+          <div className="detail-info">
+            <h1>{planet.name}</h1>
 
-          <div className="detail-status-row">
-            <span className="status-label">Status:</span>
-            <span className="status-value">
-              {planet.isDestroyed ? "Destroyed" : "Not Destroyed"}
-            </span>
+            <p className="detail-description">
+              {planet.description}
+            </p>
+
+            <div className="detail-status-row">
+              <span className="status-label">Status:</span>
+              <span className="status-value">
+                {planet.isDestroyed ? "Destroyed" : "Not Destroyed"}
+              </span>
+            </div>
           </div>
-        </div>
-      </article>
+
+        </article>
+      )}
 
       {/* BACK BUTTON */}
       <button

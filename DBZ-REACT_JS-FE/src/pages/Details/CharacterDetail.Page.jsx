@@ -23,13 +23,10 @@ const CharacterDetailPage = () => {
     fetchCharacter();
   }, [id]);
 
-  // Loading
-  if (!character) {
-    return <p className="detail-status">Loading...</p>;
-  }
-
   return (
     <section className="detail-page">
+
+      {/* HERO */}
       <div className="detail-hero">
         <img
           src={detailsPageHero}
@@ -40,50 +37,37 @@ const CharacterDetailPage = () => {
 
       <h1 className="detail-page-heading">Character Details</h1>
 
-      <article className="detail-card">
-        {/* IMAGE */}
-        <div className="detail-image character-detail-image-box">
-          <img
-            src={character.image}
-            alt={character.name}
-            className="character-detail-image"
-          />
-        </div>
+      {character && (
+        <article className="detail-card">
 
-        {/* INFO */}
-        <div className="detail-info">
-          <h1>{character.name}</h1>
-
-          <p className="detail-description">{character.description}</p>
-
-          <div className="detail-grid">
-            <p>
-              <span>Race</span>
-              {character.race}
-            </p>
-
-            <p>
-              <span>Gender</span>
-              {character.gender}
-            </p>
-
-            <p>
-              <span>Ki</span>
-              {character.ki}
-            </p>
-
-            <p>
-              <span>Max Ki</span>
-              {character.maxKi}
-            </p>
-
-            <p>
-              <span>Affiliation</span>
-              {character.affiliation}
-            </p>
+          {/* IMAGE */}
+          <div className="detail-image character-detail-image-box">
+            <img
+              src={character.image}
+              alt={character.name}
+              className="character-detail-image"
+            />
           </div>
-        </div>
-      </article>
+
+          {/* INFO */}
+          <div className="detail-info">
+            <h1>{character.name}</h1>
+
+            <p className="detail-description">
+              {character.description}
+            </p>
+
+            <div className="detail-grid">
+              <p><span>Race</span>{character.race}</p>
+              <p><span>Gender</span>{character.gender}</p>
+              <p><span>Ki</span>{character.ki}</p>
+              <p><span>Max Ki</span>{character.maxKi}</p>
+              <p><span>Affiliation</span>{character.affiliation}</p>
+            </div>
+          </div>
+
+        </article>
+      )}
 
       {/* BACK BUTTON */}
       <button
@@ -92,6 +76,7 @@ const CharacterDetailPage = () => {
       >
         Back
       </button>
+
     </section>
   );
 };

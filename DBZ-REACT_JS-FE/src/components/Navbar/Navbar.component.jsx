@@ -1,5 +1,5 @@
 import "./Navbar.component.css";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "../../assets/logo/dragonball-icon.png";
 
 const Navbar = () => {
@@ -8,48 +8,51 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <section className="navbar-content">
-        <button
-          type="button"
-          className="navbar-logo-btn"
-          aria-label="Go to home"
+      <div className="navbar-content">
+        {/* Logo */}
+        <img
+          src={logo}
+          alt="Dragon Ball Logo"
+          className="navbar-logo"
           onClick={() => navigate("/")}
-        >
-          <img src={logo} alt="Dragon Ball API Logo" className="navbar-logo" />
-        </button>
+        />
 
         <nav>
           <ul className="navbar-links">
-            <li>
-              <button
-                type="button"
-                className={
-                  location.pathname === "/" ? "nav-link active" : "nav-link"
-                }
-                onClick={() => navigate("/")}
-              >
-                Home
-              </button>
+            {/* Internal */}
+            <li
+              className={location.pathname === "/" ? "active" : ""}
+              onClick={() => navigate("/")}
+            >
+              Home
             </li>
+
+            {/* External */}
             <li>
               <a
                 href="https://web.dragonball-api.com/documentation"
-                className="nav-external-link"
+                target="_blank"
+                rel="noreferrer"
               >
                 Docs
               </a>
             </li>
+
             <li>
               <a
                 href="https://web.dragonball-api.com/about"
-                className="nav-external-link"
+                target="_blank"
+                rel="noreferrer"
               >
                 About
               </a>
             </li>
+
             <li>
               <a
                 href="https://web.dragonball-api.com/support"
+                target="_blank"
+                rel="noreferrer"
                 className="support-btn"
               >
                 SUPPORT US
@@ -57,7 +60,7 @@ const Navbar = () => {
             </li>
           </ul>
         </nav>
-      </section>
+      </div>
     </header>
   );
 };

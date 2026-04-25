@@ -5,7 +5,7 @@ const HomeCardImage = ({ image, alt, className = "" }) => {
     <img
       src={image}
       alt={alt}
-      className={`home-card-image ${className}`.trim()}
+      className={`home-card-image ${className}`}
     />
   );
 };

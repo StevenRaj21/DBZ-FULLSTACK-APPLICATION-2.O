@@ -1,49 +1,24 @@
 import "./Home.Card.css";
-import HomeCardImage from "../HomeCardImage/Home.Card.Image";
-import Button from "../../../components/Button/Button.component";
 
-const HomeCard = ({
-  image,
-  imageClassName = "",
-  title,
-  description,
-  actionLabel,
-  onClick,
-}) => {
-  const handleKeyDown = (event) => {
-    if (event.target !== event.currentTarget) {
-      return;
-    }
-
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onClick();
-    }
-  };
-
+const HomeCard = ({ image, title, description, actionLabel, onClick }) => {
   return (
-    <article
-      className="home-card"
-      role="link"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={handleKeyDown}
-    >
-      <HomeCardImage image={image} alt={title} className={imageClassName} />
+    <div className="home-card" onClick={onClick}>
+      
+      <img src={image} alt={title} className="home-card-image" />
+
       <div className="home-card-content">
         <h2>{title}</h2>
         <p>{description}</p>
-        <Button
+
+        <button
           className="home-card-button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onClick();
-          }}
+          onClick={onClick}
         >
           {actionLabel}
-        </Button>
+        </button>
       </div>
-    </article>
+
+    </div>
   );
 };
 
